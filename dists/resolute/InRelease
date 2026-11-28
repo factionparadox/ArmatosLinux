@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Acquire-By-Hash: yes
+Architectures: amd64
+Codename: resolute
+Components: italia provinciae
+Date: Sat, 28 Nov 2026 23:14:47 +0000
+Description: Armatos Linux: the horreum
+Label: Armatos Linux
+Origin: Armatos
+Suite: resolute
+SHA256:
+ 561f42cd12c71a5db5be01a72eab48c1a466d0bb408030299843275cefb704c2            13554 italia/binary-amd64/Packages
+ a818e1719770c03345aaf24d56038603ef7277bd7ea3eb93a6a532447f6bb5e3             5728 italia/binary-amd64/Packages.xz
+ bcda8b1a2e7f1f9d154e6b60ea6326013b5a360a6f208d0e6d729fc7235d19d5            18394 provinciae/binary-amd64/Packages
+ 8cab3d58a7241193987c5aac3934b529ff0d6c50ae0039a397fd58501d26308f             5568 provinciae/binary-amd64/Packages.xz
+SHA512:
+ 9553ef86c44b1fe263b1c81bebe1f7bac9ecd53aca73d7c98bd40f2770a4dbecb514a8c1f5644f37372dceb7a7df660b75d0bb3fd1c1dae3bb9adcff3c6bb909            13554 italia/binary-amd64/Packages
+ 869ae5d9d00d56e6499c3856e3d734dc1dbd059173c29b5f28c29d1634e9e7c55227f7b9d552451b2502223aa2929707e59ba9a5839c2f23c9e52c5336952884             5728 italia/binary-amd64/Packages.xz
+ b52b9fc43d430c2fe3481902234aa16991833b577ea63755d64b426914c049800e9a5b57cca29302d8dadf698277cb338e52a1e11a67a7e30e4abb445f79d2c0            18394 provinciae/binary-amd64/Packages
+ b70889ac35a6aa685e110f75f481609ed6feb5b190502988f7fa75061a47ed51e4cd38b48818b80f4a35fbc9bf371fc853fdbcb311e17d56f4b520472375bb95             5568 provinciae/binary-amd64/Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTmgu1kQedEagv2Apnu7og72mCoygUCawtgZwAKCRDu7og72mCo
+yt42AP9ZXDz1aVSBEi4fbmiwFiqbhDqqf7wlFuem/BhYavQyZgEAwOOGsamituuu
+9+vWlBA5Yoh7xI6VYA57sK9d5QrS+Qg=
+=tz/V
+-----END PGP SIGNATURE-----

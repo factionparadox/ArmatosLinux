@@ -1,0 +1,268 @@
+Package: armatos-boot-theme
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: misc
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: plymouth
+Filename: pool/italia/armatos-boot-theme_2779.1.202611282314_all.deb
+Size: 760820
+MD5sum: 03b1d48a6a2bc5efbdabc1fd81663b51
+SHA1: 3f86c58a29c3664a3abbaa68c1bcfca50e80a053
+SHA256: 66f13789139962ee00fac955aed72f096469c2a28f6745b7191a15ccd8ea38a1
+SHA512: 52c8fa8a834307b90febb5f26df77e89e47c426ea76457ea1aeb77ea6da7a7ae75ca97ebdae9cb54707e7e6c90462d1117a369b40246498d596ee390023f4108
+Description: Armatos boot menu and splash
+ The GRUB theme (a frosted marble tablet carried by the Atlas giants) and the
+ Plymouth splash (the emblem, a gold progress rule, and the Tessera prompt
+ for the LUKS passphrase). Works with Secure Boot: every word on the menu is
+ drawn into images, since the signed GRUB cannot load fonts. On an installed
+ system the kernel entries become carved tablets too: newest kernel, the one
+ before it, recovery, and firmware setup.
+
+Package: armatos-colonia
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: calamares, python3-toml, armatos-shell, cryptsetup, cryptsetup-initramfs, btrfs-progs, squashfs-tools, dosfstools, sudo
+Filename: pool/italia/armatos-colonia_2779.1.202611282314_all.deb
+Size: 2482616
+MD5sum: 674f6cfb67cedb6ce2f6739a48f2cb84
+SHA1: ba3bc3d78278b2952a3c6910d76bd21c821a761c
+SHA256: cb268636c52c05a2f15c8de6f8b958cc51d84d7e75e8ed28fadb0dec2167fe8d
+SHA512: e087e62e1faca40c4c77d3337159c0b17d13d60fed0eb689ebb28974ceca3d52a867684bf5a950ba07eaddaac40313530b25ca65ee10ecbef2b2046662666495
+Description: colonia: the Armatos Linux installer
+ Calamares, dressed in Marmor: found a colony on this computer. Erases the
+ disk (or uses the space you choose) for an EFI partition, a plain /boot and
+ a LUKS2-sealed Btrfs root with @, @home and @snapshots subvolumes, sets up
+ Secure Boot-friendly GRUB with the Armatos menu, and logs you straight into
+ the desktop after the boot watchword. Run it with:  colonia
+
+Package: armatos-cursus
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: armatos-voice, apt, sudo
+Recommends: armatos-damnatio, armatos-lex
+Filename: pool/italia/armatos-cursus_2779.1.202611282314_all.deb
+Size: 2048
+MD5sum: 518d1d16e0d578448cbc8098337790db
+SHA1: 21329c2e742966d30c080f3fd89323cebce7fa74
+SHA256: e5bfe6c7d241f33c9407c8ec2bfe8592f254352bcb52784d7c14c43f31ccf0c9
+SHA512: dca721d2fe67b50e60b983fb8265abd4ffc09f5cb87da606968897fc5a89eb85265ce822e3525a082a01dd276617f416d8bc383a94f9c6ba7a26f49c4bfdedb8
+Description: cursus publicus — the imperial road for packages
+ A thin wrapper around apt. "cursus" on its own collects tribute: it updates
+ the APT system, Discord (through vesta-temple) and any Flatpak peregrina.
+ Every change is preceded by a damnatio snapshot, so it can be undone.
+
+Package: armatos-damnatio
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: armatos-voice, btrfs-progs, util-linux, sudo
+Filename: pool/italia/armatos-damnatio_2779.1.202611282314_all.deb
+Size: 3640
+MD5sum: 5d2f79cf4d67051f3010278f4065ef08
+SHA1: 21c1f7dd385f38d2421be4d16f4c23865d5ac97b
+SHA256: dee52cc6499217eb4370f6881d3ecc3d8b72666a9f2062c1cebe3afe3610ece2
+SHA512: 9aae5d88a61fff8c0a6e3ee42f06b2b64d665c7b250e682f3641cb30a3c2a580f9a475befaf35f8ba41535f79fe45973e96273efe2d6174e488a31e929950d8d
+Description: damnatio memoriae — snapshots and rollback
+ Takes a read-only Btrfs snapshot of the root before every APT run and lets
+ you return to any earlier one with "damnatio restore N". /home is never
+ touched. Expects the Armatos layout: @, @home and @snapshots, with root
+ mounted by subvol=@.
+
+Package: armatos-forum
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: plasma-discover (>= 6.6.7-0ubuntu0.2+armatos1), armatos-shell, qml6-module-qtquick, qml6-module-qtqml, qml6-module-qtqml-models, qml6-module-qtquick-layouts, qml6-module-qtquick-effects, qml6-module-qtcore, qml6-module-org-kde-kirigami, packagekit, appstream
+Recommends: plasma-discover-backend-fwupd
+Suggests: plasma-discover-backend-flatpak
+Filename: pool/italia/armatos-forum_2779.1.202611282314_all.deb
+Size: 603312
+MD5sum: e51a72077b3687ff1eb9846e41887010
+SHA1: 78f4408daf9a5a515b2f8a5e1a81d697ff78dd66
+SHA256: 4841743742b0ce19fc3c381ca7e41de41f37dac1daa1bdd10c9301824f451433
+SHA512: 3b0bc44debe49b1bf160ff2ecdf93e21adf3f738f561ceacedc82fb51b3abbc83d5f044adf3f7367ac04e9f8436b18c9cfcdfaa0fd342fb235f5a3cfe2a6395f
+Description: Forum: the Armatos software market
+ Install, remove and update software from the APT archives, and firmware
+ through fwupd, in marble and porphyry. The engine is KDE Discover, rebuilt
+ for Armatos without its web view or snap backend; Forum gives it its own
+ face: TABERNAE (the stalls), QVAERE, POSSESSA, TRIBVTVM (updates) and
+ FONTES (sources). Flatpak apps appear only once Flatpak support is added,
+ and are always sealed PEREGRINA, foreign goods.
+
+Package: armatos-lapicida
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: coreutils, util-linux, sudo
+Recommends: whiptail, armatos-voice
+Filename: pool/italia/armatos-lapicida_2779.1.202611282314_all.deb
+Size: 3924
+MD5sum: 3027709178a7439f7f494c6f2f38b5ff
+SHA1: 2b9ce60d37ad726cebae187633533047027669cd
+SHA256: 05a9db472ea8ff17c31e577acc84adccf8edb1d12b16218ad5098441596de2d3
+SHA512: 9fdba410e08a3e7a24047bae5b307b539b8900cfa9f7b70654cedc11eed75793b3b4d8ab97ab53c46796a109479696421f5efc50d35f5ac41ddc305c794397ff
+Description: lapicida — the stonecutter: write an ISO to a USB stick
+ Offers only removable USB drives, never internal disks or the drive the ISO
+ is on, asks you to type the stick's name before erasing it, checks the ISO
+ against a .sha256 or SHA256SUMS file if one is beside it, and reads the stick
+ back afterwards to verify every byte.
+
+Package: armatos-lex
+Architecture: all
+Version: 2779.1.202611282314
+Priority: important
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Conflicts: snapd
+Filename: pool/italia/armatos-lex_2779.1.202611282314_all.deb
+Size: 1872
+MD5sum: 940f661c295ba77f03942404af265b2b
+SHA1: a03f71905778e600b1656ba20a2ef2fd3d3255d6
+SHA256: a6c7ce690e561b53ecfd3236484604d3f3573d19b5c8893211a304c97bea6b0c
+SHA512: f1bfaddeff1764d0b241216693eca6a40b61e02d2b2b28a3385a76b99d3195bb38e303c907b72b32b486dd86d3ab398fbd3867d39aec706330958346fdcfba1c
+Description: the laws of the Armatos Empire
+ APT pinning that defines Armatos:
+  Lex I   — systemd held at 259 (before the birthDate field)
+  Lex II  — snapd banished
+  Lex III — no GNOME session
+  Lex IV  — the horreum (Armatos's own repository) first
+
+Package: armatos-release
+Architecture: all
+Version: 2779.1.202611282314
+Priority: important
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Filename: pool/italia/armatos-release_2779.1.202611282314_all.deb
+Size: 3096
+MD5sum: 26ea5d340a1ec53913513fe02027bb96
+SHA1: 4889d71fb308096a672a0ada9692e8ad7718c8c9
+SHA256: 49a09c48be438c1a45b12b54775473f900cbccaa40642520586ad597082fb43e
+SHA512: 328ca4c51b1bb606c0db99ced7fb5b5a4f21b96b641373a88b6cb211b60bf6ed918a8e2b6bcfea3bd6870948a708135431f3024ebb0ae88835522a00855d8e9e
+Description: Armatos Linux identity: os-release, issue, lsb-release, motd
+ Names the system Armatos Linux. Ubuntu's own files are diverted with
+ dpkg-divert, so Ubuntu updates can't overwrite them, and are restored if
+ this package is removed. Also quiets Ubuntu's help, news and Pro messages
+ at login. lsb_release still reports Ubuntu, for compatibility.
+ .
+ Also opens the horreum, Armatos's own APT repository, and carries the key
+ it is signed with, so Armatos packages arrive as ordinary updates.
+
+Package: armatos-session
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: x11
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: armatos-shell (= 2779.1.202611282314), mangowm (>= 0.18.6), greetd, swayidle, grim, slurp, wl-clipboard, libnotify-bin, xdg-user-dirs, dbus-user-session, wireplumber, pipewire-pulse, brightnessctl, playerctl, foot, fonts-jetbrains-mono, xdg-desktop-portal-wlr, xdg-desktop-portal-gtk, xwayland
+Recommends: thunar, vlc
+Filename: pool/italia/armatos-session_2779.1.202611282314_all.deb
+Size: 7308
+MD5sum: ec7bbf4d5489c04554f92d73e3edb6de
+SHA1: bbd765f296af18d03af0ce398af6e8c870dff348
+SHA256: e9474805a14905362586b5779fb434f6dcf144dceb95dc26d51fa2062de87594
+SHA512: 8bb2d5b3b1e5863ad26f69ea92bfd8c1bce5cdde6e0661cb46452e70b99f03558a38045c41d4e8030e551bd853c3ce71e56d8eb15e8c598ca4e95fe1ae24fbad
+Description: Armatos desktop session: MangoWC with the Marmor shell
+ Starts MangoWC with the Armatos settings and keybinds, the Marmor shell
+ (Titulus, launcher, porta), idle locking, screenshots ("frescoes") and the
+ Armatos terminal colours. Your own Mango settings in
+ ~/.config/mango/config.conf are read last and win.
+
+Package: armatos-shell
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: x11
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: quickshell (>= 0.3.0), qt6-wayland, qml6-module-qtquick-effects, qml6-module-qtquick-layouts, fonts-ebgaramond, fontconfig, papirus-icon-theme, upower, wlsunset, brightnessctl, libpam-modules
+Recommends: power-profiles-daemon, network-manager, bluez, pipewire, fprintd, libpam-fprintd
+Filename: pool/italia/armatos-shell_2779.1.202611282314_all.deb
+Size: 1028932
+MD5sum: 2029d134540128c0d9901e331ff4463e
+SHA1: 7cde4540bbc2e798a139e05d8aa40bc2961f333d
+SHA256: f42dccf17a18926b0d232e9ab266b4eef633fb37b6cdcabd15737d523923338e
+SHA512: baaf826c8a85685b22f26c3d48c3fac04d2406351222903b11325f3ec27a6e9457ce0da5a6dff088aa94d0311ab425c4eda9e90887732c5f15045cfceee094e6
+Description: Marmor: the Armatos Quickshell desktop shell
+ The Titulus (the bar, with workspaces I-IX and readings in Roman numerals),
+ the launcher ("Ave, Imperator. Quid imperas?"), Tabula Imperii (quick
+ settings), edicta (notifications), the porta (lock screen, with fingerprint)
+ and the Praetorians (the polkit agent). Carved Cinzel letters on marble and
+ porphyry. Run it with:  qs -c armatos
+
+Package: armatos-socii
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: admin
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: apt, appstream
+Conflicts: protonvpn-stable-release
+Replaces: protonvpn-stable-release
+Filename: pool/italia/armatos-socii_2779.1.202611282314_all.deb
+Size: 5764
+MD5sum: 011dedb3db1d55a2e0269b740691b0ef
+SHA1: a5a7b21a221509d9490ba4ac77a7a4cd45073693
+SHA256: 57e10a8096e95b68ae55f6a4617928111c82723df497e56c8cefb71542a0f0b8
+SHA512: 7efd09d53d46c19f5a76dad6791c1adacb420f87799f4613e0ef1a68befa8b66e987729f2de78bd9ba21b508f32889741c2b33c6f05807ada6634a08a6ff7280
+Description: Socii: the allied sources of Armatos
+ Outside APT repositories that keep Armatos's laws:
+  - Mozilla's, so Firefox comes as a real .deb built and supported by
+    Mozilla, never Ubuntu's snap shim;
+  - Proton's, for the Proton VPN app (it replaces Proton's own
+    protonvpn-stable-release package, which sets up the same source).
+ Both appear in Forum.
+
+Package: armatos-voice
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: shells
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: bash (>= 5.1), python3
+Filename: pool/italia/armatos-voice_2779.1.202611282314_all.deb
+Size: 5312
+MD5sum: 736daf7d1d035c44a2173a30748b6d83
+SHA1: b8c2843f5c2c190168aa5f16931cc24de62729d4
+SHA256: dc9b835a460c9c7832f030e3dfe26de5de1c6906372fcc16d68a286ef92767eb
+SHA512: a325b3d85a2f10b55f04099f855ec0265e26c23b044575eb96589041015a07ddc3b70ec237b5084217222615a02ccfb4655d14bfa21c58f5d625b5fa233af204
+Description: the voice of the legion
+ Gives interactive bash the Armatos voice: the daily acta in the Roman
+ calendar, the imperator@roma prompt, Latin reports when commands fail or
+ finish, and a farewell. Latin by default; write "en" to
+ ~/.config/armatos/lingua for English. Scripts and pipes are never affected.
+
+Package: vesta-temple
+Architecture: all
+Version: 2779.1.202611282314
+Priority: optional
+Section: net
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: armatos-voice, curl, python3, apt (>= 1.9.11)
+Filename: pool/italia/vesta-temple_2779.1.202611282314_all.deb
+Size: 3424
+MD5sum: 725c176fa865dafcba2cbbd8fa8da737
+SHA1: e0ccd7bde810aa62ca2626c33512228a36e159f0
+SHA256: c2c42d3d91ee72907864586fa8d4612d14f865a0f3712b8647b1b54836d76890
+SHA512: 45c136a0705cb7807205eb2c33d6606d236984bf5a67a36c216978548975c0690d00a1bc5b7c2cf1eac1a5be1acc5d066b8afc52dd1c1d45e042743b2dfd9809
+Description: keeps Discord's flame burning
+ An installer package for Discord. It contains no Discord code: on install,
+ and whenever cursus collects tribute, it fetches the official .deb from
+ discord.com and installs it with apt. It also stops Discord's own update
+ nag, since updates now arrive with the rest of the system.
+ .
+ Removing vesta-temple leaves Discord installed; remove the "discord"
+ package to remove Discord itself.
+
