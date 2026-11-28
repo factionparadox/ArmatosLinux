@@ -73,6 +73,13 @@ install_built() {
 
 build_tree() {   # build_tree <dir inside chroot>
 	in_chroot sh -c "cd '$1' && apt-get build-dep -y -qq --no-install-recommends ./ >/dev/null && dpkg-buildpackage -b -uc -us"
+	# A new version replaces the old one in out/provinciae, so the ISO and
+	# the horreum only ever see one build of each package.
+	local deb name arch
+	for deb in "$CHROOT$(dirname "$1")"/*.deb; do
+		deb=${deb##*/}; name=${deb%%_*}; arch=${deb##*_}
+		rm -f "$OUT/${name}_"*"_${arch}"
+	done
 	cp "$CHROOT$(dirname "$1")"/*.deb "$OUT/"
 	rm -f "$CHROOT$(dirname "$1")"/*.deb "$CHROOT$(dirname "$1")"/*.buildinfo "$CHROOT$(dirname "$1")"/*.changes
 }

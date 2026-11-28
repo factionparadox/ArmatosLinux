@@ -1,4 +1,16 @@
 #!/usr/bin/make -f
+
+# SceneFX replaces wlroots' scene graph with its own, larger objects. That
+# only works if wlroots' helpers (xdg surfaces, layer surfaces, subsurfaces)
+# call wlr_scene_* through the dynamic linker, so SceneFX's versions win.
+# Ubuntu links with -Bsymbolic-functions by default, which binds those calls
+# inside wlroots instead: Mango then gets wlroots-sized scene buffers, reads
+# past their end, and draws with garbage (the black rounded corner) or
+# corrupts its heap. So: no -Bsymbolic-functions, and no LTO, which can
+# resolve the same calls at link time.
+export DEB_LDFLAGS_MAINT_STRIP = -Wl,-Bsymbolic-functions
+export DEB_BUILD_MAINT_OPTIONS = optimize=-lto
+
 %:
 	dh $@ --buildsystem=meson
 

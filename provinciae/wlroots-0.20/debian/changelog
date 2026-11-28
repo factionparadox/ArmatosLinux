@@ -1,3 +1,13 @@
+wlroots-0.20 (0.20.2+armatos2) resolute; urgency=medium
+
+  * Link without -Bsymbolic-functions and without LTO, so SceneFX's scene
+    graph replaces wlroots' own everywhere. With them, wlroots' surface
+    helpers made scene buffers of the wrong size for Mango, which drew a
+    black rounded area over the top-left of the screen and could corrupt
+    its memory.
+
+ -- factionparadox <factionparadox@users.noreply.github.com>  Sat, 28 Nov 2026 23:10:00 +0000
+
 wlroots-0.20 (0.20.2+armatos1) resolute; urgency=medium
 
   * Armatos build of wlroots-0.20 0.20.2.
