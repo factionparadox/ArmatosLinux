@@ -14,5 +14,12 @@
       "keys": "38;2;201;162;39",
       "title": "38;2;234;197;94"
     }
-  }
+    },
+  // A config without a module list shows none, so here are fastfetch's own.
+  "modules": [
+    "title", "separator", "os", "host", "kernel", "uptime", "packages", "shell",
+    "display", "de", "wm", "wmtheme", "theme", "icons", "font", "cursor",
+    "terminal", "terminalfont", "cpu", "gpu", "memory", "swap", "disk",
+    "localip", "battery", "poweradapter", "locale", "break", "colors"
+  ]
 }
