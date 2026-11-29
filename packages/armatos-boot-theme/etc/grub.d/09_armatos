@@ -1,8 +1,8 @@
 #! /bin/sh
 # Armatos boot entries, drawn as carved tablets.
 #
-# Under Secure Boot GRUB can only draw images, not text, so each entry is an
-# icon with an empty title. This runs Ubuntu's own 10_linux (moved aside by
+# Every word is carved into the theme's images, so each entry is an icon with
+# an empty title. This runs Ubuntu's own 10_linux (moved aside by
 # armatos-boot-theme) and keeps what it finds:
 #   SALVE · ARMATOS LINUX    the newest kernel
 #   SALVE · EARLIER KERNEL   the one before, as a fallback

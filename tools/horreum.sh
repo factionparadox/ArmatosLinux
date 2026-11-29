@@ -11,6 +11,9 @@
 # armatos.sources) and carries the public key.
 #
 #   italia      out/*.deb             (tools/build-debs.sh, run here if needed)
+#               out/legio/*.deb       (sudo tools/build-legio.sh: the kernel; if
+#                                      out/legio is empty, the kernel already in
+#                                      the horreum is carried over)
 #   provinciae  out/provinciae/*.deb  (sudo tools/build-provinciae.sh)
 #
 # Each publish replaces the branch with a single commit, so it never grows.
@@ -98,6 +101,17 @@ for dir in packages/*/; do
 	cp "out/${name}_${base}.${stamp}_${arch}.deb" "$NEW/pool/italia/"
 done
 cp out/provinciae/*.deb "$NEW/pool/provinciae/"
+# The kernel: a fresh build if there is one, or else the one already published,
+# so a publish from a machine that hasn't built linux-legio keeps it.
+if compgen -G "out/legio/*.deb" >/dev/null; then
+	cp out/legio/*.deb "$NEW/pool/italia/"
+elif grep -q '^Filename: .*legio' "$PREV/dists/$SUITE/italia/binary-amd64/Packages" 2>/dev/null; then
+	say "out/legio is empty: keeping the horreum's linux-legio"
+	sed -n 's/^Filename: \(.*legio.*\)$/\1/p' "$PREV/dists/$SUITE/italia/binary-amd64/Packages" |
+		while read -r f; do cp "$PREV/$f" "$NEW/pool/italia/"; done
+else
+	die "no linux-legio to publish: run  sudo tools/build-legio.sh  first"
+fi
 
 cd "$NEW"
 for comp in italia provinciae; do

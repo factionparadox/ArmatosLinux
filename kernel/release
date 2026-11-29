@@ -1,0 +1,10 @@
+# linux-legio: which kernel this is. Read by tools/build-legio.sh.
+#
+# KERNEL    the kernel.org stable release, verified against kernel/keys.
+# REVISION  the Armatos build of that release. Start at 1; raise it to rebuild
+#           the same release with a new patch or config change.
+#
+# The kernel names itself $KERNEL-$REVISION-legio-<flavour>, e.g.
+# 7.3.6-1-legio-pantherlake, and packages as linux-image-<that>.
+KERNEL=7.3.6
+REVISION=1

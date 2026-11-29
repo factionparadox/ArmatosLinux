@@ -1,0 +1,17 @@
+#!/bin/sh
+# Which linux-legio flavour suits this machine's processor:
+#   pantherlake   Intel Panther Lake (family 6, models 0xCC and 0xE5) and
+#                 Wildcat Lake (0xD5), which has the same cores
+#   generic       everything else
+# ARMATOS_LEGIO_FLAVOUR, if set, overrides the choice.
+if [ -n "${ARMATOS_LEGIO_FLAVOUR:-}" ]; then
+	echo "$ARMATOS_LEGIO_FLAVOUR"
+	exit 0
+fi
+awk '!v && $1 == "vendor_id" { v = $3 }
+     !f && $1 == "cpu" && $2 == "family" { f = $4 }
+     !m && $1 == "model" && $2 == ":" { m = $3 }
+     END {
+       if (v == "GenuineIntel" && f == 6 && (m == 204 || m == 229 || m == 213)) print "pantherlake"
+       else print "generic"
+     }' /proc/cpuinfo

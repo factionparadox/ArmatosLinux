@@ -1,0 +1,11 @@
+# LEX V — the legion marches on its own kernel.
+# Armatos runs linux-legio, the kernel the horreum carries (tools/build-legio.sh
+# builds it). This law keeps Ubuntu's kernels out, so no metapackage or
+# recommendation can bring one back. Only Ubuntu's kernel packages are named:
+# its firmware, microcode, linux-base and the C library's kernel headers
+# (linux-libc-dev) are untouched, and linux-legio's packages come from the
+# horreum, not Ubuntu, so this law never touches them.
+Explanation: Lex V: no Ubuntu kernels
+Package: linux-generic* linux-image-generic* linux-headers-generic* linux-virtual* linux-image-virtual* linux-headers-virtual* linux-lowlatency* linux-oem-* linux-hwe-* /^linux-(image|image-unsigned|modules|modules-extra|main-modules-.*|headers|buildinfo|tools|cloud-tools)-[0-9]/
+Pin: release o=Ubuntu
+Pin-Priority: -1

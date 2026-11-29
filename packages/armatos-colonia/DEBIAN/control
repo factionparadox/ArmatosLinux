@@ -7,7 +7,8 @@ Depends: calamares, python3-toml, armatos-shell, cryptsetup, cryptsetup-initramf
 Maintainer: factionparadox <factionparadox@users.noreply.github.com>
 Description: colonia: the Armatos Linux installer
  Calamares, dressed in Marmor: found a colony on this computer. Erases the
- disk (or uses the space you choose) for an EFI partition, a plain /boot and
- a LUKS2-sealed Btrfs root with @, @home and @snapshots subvolumes, sets up
- Secure Boot-friendly GRUB with the Armatos menu, and logs you straight into
+ disk (or uses the space you choose) for an EFI partition, a plain /boot, a
+ LUKS2-sealed Btrfs root (@ and @snapshots) and /home on its own sealed
+ partition, installs the linux-legio kernel built for your processor, sets up
+ GRUB with the Armatos menu, and logs you straight into
  the desktop after the boot watchword. Run it with:  colonia

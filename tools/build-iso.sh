@@ -6,9 +6,12 @@
 # Runs on any Ubuntu 26.04-based system (Armatos, Galactic Mandate, plain
 # Ubuntu). Output: out/armatos-<date>.iso and its .sha256, ready for lapicida.
 #
-# The ISO boots straight into a live session as imperator@roma, works offline
-# from the stick (Wi-Fi firmware included), and keeps Secure Boot working by
-# using Ubuntu's own signed shim, GRUB and kernel. linux-legio comes later.
+# The ISO boots straight into a live session as imperator@roma and works
+# offline from the stick (Wi-Fi firmware included). Its kernel is linux-legio
+# (generic flavour), and it carries the Panther Lake flavour for colonia to
+# install on a Framework 13 Pro. The kernels come from out/legio (sudo
+# tools/build-legio.sh) or, failing that, the horreum. Armatos boots its own
+# unsigned kernel through plain GRUB, so Secure Boot must be off.
 #
 # Downloaded packages are kept in build/cache, so a second build only fetches
 # what changed. Set ARMATOS_MIRROR to use a closer Ubuntu mirror.
@@ -96,12 +99,12 @@ cp out/armatos-lex_*.deb out/armatos-release_*.deb "$CHROOT/tmp/"
 in_chroot apt-get update
 in_chroot sh -c 'apt-get install -y /tmp/armatos-lex_*.deb /tmp/armatos-release_*.deb'
 
-say "Raising the city: kernel, firmware, live boot, network"
+say "Raising the city: firmware, live boot, network"
 in_chroot apt-get install -y --no-install-recommends \
 	ubuntu-minimal ubuntu-standard \
-	linux-image-generic linux-firmware \
+	linux-firmware intel-microcode amd64-microcode \
 	casper initramfs-tools \
-	shim-signed grub-efi-amd64-signed grub-efi-amd64-bin grub-efi-amd64 \
+	grub-efi-amd64-bin grub-efi-amd64 \
 	network-manager wpasupplicant iw wireless-regdb rfkill \
 	sudo locales tzdata console-setup kbd keyboard-configuration \
 	btrfs-progs cryptsetup dosfstools whiptail curl ca-certificates \
@@ -110,6 +113,44 @@ in_chroot apt-get install -y --no-install-recommends \
 say "Installing Armatos"
 cp out/armatos-*.deb "$CHROOT/tmp/"
 in_chroot sh -c 'apt-get install -y /tmp/armatos-voice_*.deb /tmp/armatos-damnatio_*.deb /tmp/armatos-cursus_*.deb /tmp/armatos-lapicida_*.deb /tmp/armatos-boot-theme_*.deb'
+
+say "Arming the legion: linux-legio"
+# The live system runs the generic flavour, which every new install starts
+# with too. The Panther Lake flavour's packages ride along in
+# /usr/share/armatos/legio, and colonia installs them on a Framework 13 Pro.
+LEGIO="$CHROOT/usr/share/armatos/legio"
+mkdir -p "$LEGIO"
+legio_local() { compgen -G "out/legio/linux-legio-$1_*.deb" >/dev/null; }
+legio_debs() {   # the packages a flavour's kernel is made of, from out/legio
+	ls out/legio/linux-legio-"$1"_*.deb out/legio/linux-image-*-legio-"$1"_*.deb \
+		out/legio/linux-modules-*-legio-"$1"_*.deb
+}
+in_chroot apt-get update
+if legio_local generic; then
+	say "  generic: from out/legio"
+	# shellcheck disable=SC2046
+	cp $(legio_debs generic) "$CHROOT/tmp/"
+	in_chroot sh -c 'apt-get install -y --no-install-recommends /tmp/linux-*legio-generic_*.deb'
+else
+	say "  generic: from the horreum"
+	in_chroot apt-get install -y --no-install-recommends linux-legio-generic \
+		|| die "no linux-legio-generic in out/legio or the horreum: run  sudo tools/build-legio.sh  first"
+fi
+if legio_local pantherlake; then
+	say "  pantherlake: from out/legio"
+	# shellcheck disable=SC2046
+	cp $(legio_debs pantherlake) "$LEGIO/"
+else
+	rel=$(in_chroot apt-cache depends linux-legio-pantherlake 2>/dev/null | sed -n 's/^ *Depends: linux-image-//p' | head -n 1)
+	if [ -n "$rel" ]; then
+		say "  pantherlake: from the horreum"
+		in_chroot sh -c "cd /usr/share/armatos/legio && apt-get download linux-legio-pantherlake linux-image-$rel linux-modules-$rel linux-modules-extra-$rel"
+	else
+		printf '\e[38;5;178m== %s\e[0m\n' "  pantherlake: not in out/legio or the horreum. This ISO installs the" \
+			"  generic kernel everywhere; sudo tools/build-legio.sh pantherlake adds it."
+	fi
+fi
+rm -f "$CHROOT"/tmp/*.deb
 
 say "Raising the desktop: MangoWC, Quickshell and the Marmor shell"
 # The provinciae (wlroots 0.20, SceneFX, MangoWC, Quickshell) aren't in
@@ -256,11 +297,26 @@ mksquashfs "$CHROOT" "$IMAGE/casper/filesystem.squashfs" -noappend -comp zstd -X
 	-e boot/efi -wildcards -e 'var/cache/apt/archives/*.deb'
 echo "Armatos Linux MMDCCLXXIX \"Resolute\" - amd64 ($STAMP)" > "$IMAGE/.disk/info"
 
-# Secure Boot chain, all signed by Canonical: shim → GRUB (the CD build) → kernel.
-cp "$CHROOT/usr/lib/shim/shimx64.efi.signed.latest" "$IMAGE/EFI/boot/bootx64.efi" 2>/dev/null \
-	|| cp "$CHROOT/usr/lib/shim/shimx64.efi.signed" "$IMAGE/EFI/boot/bootx64.efi"
-cp "$CHROOT/usr/lib/shim/mmx64.efi" "$IMAGE/EFI/boot/mmx64.efi"
-cp "$CHROOT/usr/lib/grub/x86_64-efi-signed/gcdx64.efi.signed" "$IMAGE/EFI/boot/grubx64.efi"
+# The loader: GRUB, built here from 26.04's own GRUB. The firmware starts it
+# from the stick's EFI partition; it finds the ISO by its .disk/info and reads
+# the menu from there. Its modules are also on the ISO, for anything the menu
+# might load beyond those built in.
+# (The chroot is already in the squashfs, so what's written to its /tmp now
+# doesn't end up on the ISO.)
+cat > "$CHROOT/tmp/grub-early.cfg" <<'EOF'
+search --no-floppy --set=root --file /.disk/info
+set prefix=($root)/boot/grub
+configfile ($root)/boot/grub/grub.cfg
+EOF
+chroot "$CHROOT" grub-mkimage -O x86_64-efi -o /tmp/bootx64.efi -p /boot/grub -c /tmp/grub-early.cfg \
+	part_gpt part_msdos fat iso9660 search search_fs_file search_label normal configfile \
+	linux echo test true sleep gzio xzio zstd regexp ls cat reboot halt efifwsetup \
+	all_video efi_gop video video_fb gfxterm gfxterm_background gfxmenu png jpeg font \
+	|| die "couldn't build the GRUB loader"
+mv "$CHROOT/tmp/bootx64.efi" "$IMAGE/EFI/boot/bootx64.efi"
+rm -f "$CHROOT/tmp/grub-early.cfg"
+cp -r "$CHROOT/usr/lib/grub/x86_64-efi" "$IMAGE/boot/grub/x86_64-efi"
+rm -rf "$IMAGE"/boot/grub/x86_64-efi/monolithic "$IMAGE"/boot/grub/x86_64-efi/*.efi* "$IMAGE"/boot/grub/x86_64-efi/*.img
 
 # The boot menu: the Armatos theme (rendered into art/grub by tools/make-grub-theme.py).
 mkdir -p "$IMAGE/boot/grub/themes"
@@ -270,8 +326,6 @@ set timeout=5
 set default=0
 set gfxmode=1920x1280,1920x1200,1920x1080,auto
 set gfxpayload=keep
-# (Under Secure Boot GRUB loads no modules from disk; the signed GRUB already
-# has efi_gop, gfxterm, gfxmenu, png, jpeg and font built in.)
 terminal_output gfxterm
 set theme=/boot/grub/themes/armatos/theme.txt
 
@@ -289,15 +343,13 @@ menuentry " " --class fundamenta --id fundamenta {
 	fwsetup
 }
 EOF
-cp "$IMAGE/boot/grub/grub.cfg" "$IMAGE/EFI/boot/grub.cfg"
 
 # The EFI system partition the firmware boots from on a USB stick.
 EFIIMG="$WORK/efi.img"
 rm -f "$EFIIMG"
 mkfs.vfat -C -n ARMATOS-EFI "$EFIIMG" 8192 >/dev/null
 mmd -i "$EFIIMG" ::/EFI ::/EFI/boot
-mcopy -i "$EFIIMG" "$IMAGE/EFI/boot/bootx64.efi" "$IMAGE/EFI/boot/grubx64.efi" \
-	"$IMAGE/EFI/boot/mmx64.efi" "$IMAGE/EFI/boot/grub.cfg" ::/EFI/boot/
+mcopy -i "$EFIIMG" "$IMAGE/EFI/boot/bootx64.efi" ::/EFI/boot/
 
 say "Sealing the ISO"
 rm -f "$ISO"

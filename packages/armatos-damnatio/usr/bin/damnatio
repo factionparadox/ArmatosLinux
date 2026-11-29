@@ -109,9 +109,78 @@ cmd_restore() {
 		die "could not restore; the present root is back where it was."
 	fi
 	vox damned "$condemned"
+	if ! realign_boot; then
+		echo "damnatio: /boot could not be brought in line with $name. If the first"
+		echo "kernel on GRUB's menu won't start, choose the one below it."
+	fi
 	vox restored
-	echo "If a kernel update happened after $name, choose the older kernel in GRUB's"
-	echo "Advanced options: /boot lives outside the snapshot."
+}
+
+# /boot is its own partition, outside every snapshot. But each linux-legio
+# kernel also keeps its image in /usr/lib/modules/<release>, inside the root,
+# so a restored root knows exactly which kernels it has. realign_boot makes
+# /boot match it: the restored root's kernels go back in (with initramfs
+# images made for any that lack one), kernels it has no modules for come out,
+# and GRUB's menu is rebuilt from the restored root. Rolling back across a
+# kernel update is then just a reboot.
+REALIGN=/run/armatos/damnatio-root
+
+realign_unmount() {
+	local m
+	for m in boot run sys proc dev/pts dev ""; do
+		mountpoint -q "$REALIGN/$m" 2>/dev/null && umount -l "$REALIGN/$m"
+	done
+	return 0
+}
+
+realign_boot() {
+	[ "$ROOTMNT" = / ] || return 0          # a test root has no /boot of its own
+	local new=$REALIGN m rel f src bootable=0 missing=() stale=()
+	mkdir -p "$new"
+	mount -o subvol=@ "$ROOTDEV" "$new" || return 1
+	for m in dev dev/pts proc sys run boot; do
+		mount --bind "/$m" "$new/$m" || { realign_unmount; return 1; }
+	done
+	for m in "$new"/usr/lib/modules/*/; do
+		[ -d "$m" ] || continue
+		rel=$(basename "$m")
+		if [ -f "$m/vmlinuz" ]; then
+			for f in vmlinuz:0600 config:0644 System.map:0600; do
+				src="$m/${f%%:*}"
+				[ -f "$src" ] || continue
+				cmp -s "$src" "/boot/${f%%:*}-$rel" || install -m "${f#*:}" "$src" "/boot/${f%%:*}-$rel"
+			done
+		fi
+		if [ -f "/boot/vmlinuz-$rel" ]; then
+			bootable=$((bootable + 1))
+			[ -f "/boot/initrd.img-$rel" ] || missing+=("$rel")
+		fi
+	done
+	# A root with no kernel at all to start: leave /boot as it is.
+	[ "$bootable" -gt 0 ] || { realign_unmount; return 1; }
+	for f in /boot/vmlinuz-*; do
+		[ -f "$f" ] || continue
+		rel=${f#/boot/vmlinuz-}
+		[ -d "$new/usr/lib/modules/$rel" ] || stale+=("$rel")
+	done
+	for rel in "${missing[@]}"; do
+		echo "damnatio: making the initramfs for $rel"
+		chroot "$new" update-initramfs -c -k "$rel" >/dev/null || { realign_unmount; return 1; }
+	done
+	# The menu is rebuilt once before anything leaves /boot and once after, so
+	# it never names a kernel that isn't there.
+	chroot "$new" update-grub >/dev/null 2>&1 || { realign_unmount; return 1; }
+	if [ "${#stale[@]}" -gt 0 ]; then
+		for rel in "${stale[@]}"; do
+			echo "damnatio: $rel leaves /boot (the restored system has no modules for it)"
+			rm -f "/boot/vmlinuz-$rel" "/boot/initrd.img-$rel" "/boot/config-$rel" "/boot/System.map-$rel"
+			if chroot "$new" sh -c 'command -v linux-update-symlinks' >/dev/null 2>&1; then
+				chroot "$new" linux-update-symlinks remove "$rel" "/boot/vmlinuz-$rel" >/dev/null 2>&1 || true
+			fi
+		done
+		chroot "$new" update-grub >/dev/null 2>&1 || { realign_unmount; return 1; }
+	fi
+	realign_unmount
 }
 
 cmd_prune() {

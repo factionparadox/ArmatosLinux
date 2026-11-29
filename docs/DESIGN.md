@@ -18,20 +18,25 @@ applies.
 | Removed | `snapd` (pinned out at priority -1), GNOME Shell and the Ubuntu desktop session |
 | Filesystem | Btrfs root (`@`, `@snapshots`) for `damnatio`; `/home` on its own LUKS2 + Btrfs partition, opened by a key kept inside the encrypted root, so one passphrase unlocks both |
 | Encryption | LUKS2 full-disk; the passphrase is the only password you type |
+| Boot | Plain GRUB (themed) from a plain `/boot`; **Secure Boot off**, because Armatos boots its own kernel, which no Secure Boot key signs |
 | Login | Autologin straight to the desktop after LUKS unlock |
 | Auth | Fingerprint (`fprintd`) for sudo and the lock screen; LUKS passphrase as fallback |
 | MAC | AppArmor in enforce mode, plus Armatos profiles: the **Praetorian Guard** |
 
 ## 2. Kernel — `linux-legio`
 
-- Tracks the **newest stable mainline series**, never release candidates.
-- A series ships only once it reaches roughly **x.y.3**, after the first-week regressions.
-- Carries CachyOS's **mature** patches only (BORE scheduler and similar); experimental ones are skipped.
-- Two flavours:
-  - `linux-legio-pantherlake`: compiled for Panther Lake, the default on the 13 Pro.
-  - `linux-legio-generic`: x86-64-v3, carried on the ISO so it installs on any machine.
-- The previous kernel always stays installed as a GRUB fallback.
-- `damnatio` snapshots before every kernel change.
+Armatos runs its own kernel and none of Ubuntu's (`lex V` keeps them out).
+
+- Tracks the **newest stable mainline series**, never release candidates: kernel.org's tarball, checked against the stable maintainers' signing keys.
+- A series ships only once it reaches roughly **x.y.3**, after the first-week regressions. The first is **7.3.6**.
+- Carries **mature** patches only: the **BORE** scheduler (its author's stable release). CachyOS's own tree mixes in experimental and device-specific work, so it isn't carried whole.
+- Configured from Ubuntu 26.04's own kernel config carried forward, so everything Ubuntu's userland expects is there (AppArmor, BTF for BPF, the IPU7 camera driver, binder for Waydroid). Ubuntu's own patches (Secure Boot lockdown, its out-of-tree drivers) are not.
+- Two flavours, the same but for the processor they're compiled for:
+  - `linux-legio-pantherlake`: `-march=pantherlake`; colonia installs it on a Panther Lake machine such as the 13 Pro.
+  - `linux-legio-generic`: x86-64-v3 (Haswell, Zen and later); the ISO boots it, and every other machine runs it.
+- `tools/build-legio.sh` builds both in the provinciae's clean 26.04 chroot. Each kernel is split into image, modules and modules-extra packages (no file nears GitHub's 100 MB limit, so the horreum can carry them) plus headers; `linux-legio-<flavour>` always points at the newest.
+- The previous kernel always stays installed as a GRUB fallback (APT keeps the newest two).
+- `damnatio` snapshots before every kernel change. Each kernel keeps its image inside the root, in `/usr/lib/modules/<release>`, so a restore puts the restored root's kernels back in `/boot` and rebuilds GRUB's menu: rolling back across a kernel update is just a reboot.
 
 ## 3. Packaging and repositories
 
@@ -179,9 +184,9 @@ later with `cursus` or from a USB drive.
 
 1. **Foundations:** repo, design, `lex`, `cursus`, `damnatio`, the voice and `vesta-temple`. *Done.*
 2. **Provinciae:** package MangoWC + SceneFX, backport Quickshell, set up the APT repo (the horreum). *Done.*
-3. **`linux-legio`:** kernel build pipeline.
+3. **`linux-legio`:** kernel build pipeline. *Built: 7.3.6 with BORE, both flavours (`tools/build-legio.sh`); the ISO and colonia use it.*
 4. **Marmor:** Titulus, launcher, Tabula, porta, edicta, GRUB and Plymouth *(done)*; Tribunus and Kvantum still to come.
-5. **colonia:** Calamares in Marmor; LUKS2 + Btrfs (@, @snapshots), /home on its own encrypted partition (a quarter of the disk to root, 40–128 GiB; the rest to /home), separate plain /boot, greetd autologin. *Built; the system it lays down is tested booting under Secure Boot, the installer's pages still want a full run on hardware.*
+5. **colonia:** Calamares in Marmor; LUKS2 + Btrfs (@, @snapshots), /home on its own encrypted partition (a quarter of the disk to root, 40–128 GiB; the rest to /home), separate plain /boot, greetd autologin. Installs the linux-legio flavour for the processor. *Built; the installer's pages still want a full run on hardware.*
 6. **The oracles and Lar:** llama.cpp packaging, then `haruspex` first.
 7. **Forum** *(done: Discover's engine, Armatos's face)*, then **centurion and Senatus.**
 8. **Otium.**

@@ -32,7 +32,7 @@ for dir in packages/*/; do
 	fi
 	find "$stage" -type d -exec chmod 755 {} +
 	find "$stage" -type f -exec chmod 644 {} +
-	for exe in "$stage"/usr/bin/* "$stage"/usr/sbin/* "$stage"/usr/lib/armatos/{imago,arcesse} "$stage"/etc/grub.d/* "$stage"/DEBIAN/{preinst,postinst,prerm,postrm}; do
+	for exe in "$stage"/usr/bin/* "$stage"/usr/sbin/* "$stage"/usr/lib/armatos/{imago,arcesse,legio-flavour} "$stage"/usr/share/armatos/colonia/legio "$stage"/etc/grub.d/* "$stage"/DEBIAN/{preinst,postinst,prerm,postrm}; do
 		[ -f "$exe" ] && chmod 755 "$exe"
 	done
 	# One build per package in out/, so the ISO's globs pick exactly one.

@@ -1,7 +1,7 @@
 #! /bin/sh
 # Armatos: choose the boot menu's screen mode before 00_header turns on the
-# graphical terminal. Under Secure Boot GRUB may not load a font file, and
-# 00_header only sets the mode when it can; the Armatos theme needs no font.
+# graphical terminal. 00_header only sets the mode when it has a font to
+# load, and the Armatos theme needs none: its words are carved into images.
 set -e
 cat <<EOC
 set gfxmode=${GRUB_GFXMODE:-auto}

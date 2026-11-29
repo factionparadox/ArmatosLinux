@@ -8,5 +8,6 @@ Recommends: armatos-damnatio, armatos-lex
 Maintainer: factionparadox <factionparadox@users.noreply.github.com>
 Description: cursus publicus — the imperial road for packages
  A thin wrapper around apt. "cursus" on its own collects tribute: it updates
- the APT system, Discord (through vesta-temple) and any Flatpak peregrina.
+ the APT system, Discord (through vesta-temple) and any Flatpak peregrina,
+ and moves an install from before linux-legio onto the Armatos kernel.
  Every change is preceded by a damnatio snapshot, so it can be undone.

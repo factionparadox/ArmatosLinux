@@ -10,10 +10,10 @@ Every Armatos term in one place.
 | **Imperator** | You, the user. The prompt is `imperator@roma` |
 | **roma** | Default hostname |
 | **AUC** | *Ab urbe condita*, the release dating. 2026 is MMDCCLXXIX |
-| **`linux-legio`** | The Armatos kernel |
+| **`linux-legio`** | The Armatos kernel: kernel.org's stable Linux with BORE, in `generic` and `pantherlake` flavours |
 | **Salve / Vale** | Boot greeting / farewell |
 | **porta** | The lock screen, the city gate |
-| **lex** | A law: policy files such as APT pins. *Lex I* pins systemd at 259; *Lex IV* puts the horreum first |
+| **lex** | A law: policy files such as APT pins. *Lex I* pins systemd at 259; *Lex IV* puts the horreum first; *Lex V* keeps Ubuntu's kernels out |
 
 ## Tools
 

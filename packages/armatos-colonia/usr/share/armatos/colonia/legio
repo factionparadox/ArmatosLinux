@@ -1,0 +1,32 @@
+#!/bin/sh
+# colonia: give the new system the linux-legio flavour for its processor.
+#
+#   /usr/share/armatos/colonia/legio /path/to/new/root
+#
+# The new root is a copy of the live system, so it already has
+# linux-legio-generic, and the Panther Lake flavour's packages in
+# /usr/share/armatos/legio. On a Panther Lake machine those are installed and
+# linux-legio-generic's metapackage removed: the generic kernel itself stays
+# as GRUB's fallback until the next Panther Lake update takes its place. The
+# copies in /usr/share/armatos/legio are cleared away either way.
+set -eu
+root=${1:?usage: legio NEWROOT}
+[ -x "$root/usr/bin/apt-get" ] || { echo "colonia legio: no system at $root" >&2; exit 1; }
+cache=/usr/share/armatos/legio
+flavour=$(/usr/lib/armatos/legio-flavour)
+echo "colonia legio: this machine takes linux-legio-$flavour"
+if [ "$flavour" = pantherlake ]; then
+	set -- "$root$cache"/linux-legio-pantherlake_*.deb
+	if [ -e "$1" ]; then
+		mkdir -p "$root/tmp/legio"
+		cp "$root$cache"/*.deb "$root/tmp/legio/"
+		# colonia builds the initramfs (with the LUKS hooks) once it has
+		# written crypttab, so the kernel's own hook can skip it here.
+		chroot "$root" /usr/bin/env INITRD=No DEBIAN_FRONTEND=noninteractive \
+			sh -c 'apt-get install -y --no-download /tmp/legio/*.deb && apt-get remove -y linux-legio-generic'
+		rm -rf "${root:?}/tmp/legio"
+	else
+		echo "colonia legio: the ISO carries no Panther Lake kernel; keeping linux-legio-generic" >&2
+	fi
+fi
+rm -rf "${root:?}$cache"

@@ -42,10 +42,32 @@ translate() {
 	printf '%s\n' "${out[@]}"
 }
 
+# Armatos runs its own kernel (Lex V). A system from before linux-legio gets
+# the flavour built for its processor, and Ubuntu's kernel metapackages make
+# way. Ubuntu's last kernel stays installed, as GRUB's fallback, until
+# linux-legio has an earlier build of its own; "cursus clean" then clears it.
+muster_legio() {
+	if dpkg-query -W -f '${db:Status-Status}\n' 'linux-legio-*' 2>/dev/null | grep -qx installed; then
+		return 0
+	fi
+	local flavour sb
+	flavour=$(/usr/lib/armatos/legio-flavour)
+	echo "Mustering linux-legio-$flavour, the Armatos kernel:"
+	# No Secure Boot key signs linux-legio, so it starts only with Secure Boot off.
+	sb=$(od -An -t u1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c 2>/dev/null | awk '{print $NF}')
+	if [ "$sb" = 1 ]; then
+		echo "Secure Boot is on: linux-legio won't start until you turn it off in the firmware"
+		echo "(F2 at power-on, then Security). Until then, choose the earlier kernel in GRUB."
+	fi
+	apt install "linux-legio-$flavour" linux-generic- linux-image-generic- linux-headers-generic- ||
+		echo "linux-legio is not mustered yet; the next tributum asks again."
+}
+
 tribute() {
 	vox_say march "tributum"
 	remember "tributum"
 	apt update
+	muster_legio
 	apt full-upgrade
 	if command -v vesta-temple >/dev/null 2>&1; then
 		vesta-temple update || true
