@@ -150,7 +150,7 @@ else
 			"  generic kernel everywhere; sudo tools/build-legio.sh pantherlake adds it."
 	fi
 fi
-rm -f "$CHROOT"/tmp/*.deb
+rm -f "$CHROOT"/tmp/linux-*legio*.deb
 
 say "Raising the desktop: MangoWC, Quickshell and the Marmor shell"
 # The provinciae (wlroots 0.20, SceneFX, MangoWC, Quickshell) aren't in

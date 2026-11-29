@@ -226,6 +226,7 @@ main() {
 		-h|--help|help) sed -n '2,13s/^# \{0,1\}//p' "$0"; exit 0 ;;
 	esac
 	need_root "$cmd" "$@"
+	mkdir -p "${LOCK%/*}"                  # absent in a chroot, such as the ISO build's
 	exec 9>"$LOCK"
 	flock 9
 	if [ "$cmd" = hook ]; then
