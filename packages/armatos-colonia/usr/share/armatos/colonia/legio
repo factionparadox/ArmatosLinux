@@ -22,8 +22,12 @@ if [ "$flavour" = pantherlake ]; then
 		cp "$root$cache"/*.deb "$root/tmp/legio/"
 		# colonia builds the initramfs (with the LUKS hooks) once it has
 		# written crypttab, so the kernel's own hook can skip it here.
-		chroot "$root" /usr/bin/env INITRD=No DEBIAN_FRONTEND=noninteractive \
-			sh -c 'apt-get install -y --no-download /tmp/legio/*.deb && apt-get remove -y linux-legio-generic'
+		# Offline, so nothing beyond the kernel's own packages. If this fails
+		# the install carries on with linux-legio-generic, which already works.
+		if ! chroot "$root" /usr/bin/env INITRD=No DEBIAN_FRONTEND=noninteractive \
+			sh -c 'apt-get install -y --no-download --no-install-recommends /tmp/legio/*.deb && apt-get remove -y linux-legio-generic'; then
+			echo "colonia legio: linux-legio-pantherlake didn't install; keeping linux-legio-generic" >&2
+		fi
 		rm -rf "${root:?}/tmp/legio"
 	else
 		echo "colonia legio: the ISO carries no Panther Lake kernel; keeping linux-legio-generic" >&2
