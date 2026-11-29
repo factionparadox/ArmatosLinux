@@ -1,0 +1,64 @@
+/* Tribunus for libadwaita apps.
+ *
+ * libadwaita ignores GTK themes, but it reads ~/.config/gtk-4.0/gtk.css;
+ * armatos-session links this file there at login (unless you've made your
+ * own). It recolours Adwaita in Marmor's stone and gold rather than restyling
+ * every widget, so those apps keep working as their authors meant.
+ */
+:root {
+  --accent-color: #7A0000;
+  --accent-bg-color: #7A0000;
+  --accent-fg-color: #F7EBCB;
+  --window-bg-color: #E9E5DF;
+  --window-fg-color: #3A2F29;
+  --view-bg-color: #F8F5F0;
+  --view-fg-color: #3A2F29;
+  --headerbar-bg-color: #E4DFD8;
+  --headerbar-fg-color: #3A2F29;
+  --headerbar-backdrop-color: #E9E5DF;
+  --sidebar-bg-color: #DDD6CC;
+  --sidebar-fg-color: #3A2F29;
+  --secondary-sidebar-bg-color: #E2DCD3;
+  --card-bg-color: #F3EFE9;
+  --card-fg-color: #3A2F29;
+  --dialog-bg-color: #E9E5DF;
+  --dialog-fg-color: #3A2F29;
+  --popover-bg-color: #EDE9E3;
+  --popover-fg-color: #3A2F29;
+  --thumbnail-bg-color: #F3EFE9;
+  --destructive-bg-color: #A3271F;
+  --success-bg-color: #6B7A2A;
+  --warning-bg-color: #C9A227;
+}
+
+/* The same names for older libadwaita. */
+@define-color accent_color #7A0000;
+@define-color accent_bg_color #7A0000;
+@define-color accent_fg_color #F7EBCB;
+@define-color window_bg_color #E9E5DF;
+@define-color window_fg_color #3A2F29;
+@define-color view_bg_color #F8F5F0;
+@define-color view_fg_color #3A2F29;
+@define-color headerbar_bg_color #E4DFD8;
+@define-color headerbar_fg_color #3A2F29;
+@define-color sidebar_bg_color #DDD6CC;
+@define-color card_bg_color #F3EFE9;
+@define-color dialog_bg_color #E9E5DF;
+@define-color popover_bg_color #EDE9E3;
+
+headerbar, .top-bar headerbar {
+  background-image: url("/usr/share/themes/Tribunus/assets/beadreel@2x.png"),
+                    url("/usr/share/themes/Tribunus/assets/marmor.jpg");
+  background-repeat: repeat-x, repeat;
+  background-position: left bottom, center;
+  background-size: auto 7px, 600px auto;
+  padding-bottom: 7px;
+}
+headerbar .title, windowtitle .title {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+progressbar > trough > progress, scale > trough > highlight, levelbar > trough > block.filled {
+  background-image: linear-gradient(to bottom, #EAC55E, #C9A227 60%, #8A6518);
+}

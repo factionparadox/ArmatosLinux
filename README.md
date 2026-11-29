@@ -133,6 +133,6 @@ stick's name before erasing it, and reads the stick back to verify every byte.
 ## Status
 
 **MMDCCLXXIX (2026)**: the live ISO boots to the desktop and installs with `colonia`, and
-Forum sells software. Still to come: `linux-legio`, Tribunus (GTK), Senatus, the oracles
+Forum sells software, and Tribunus dresses GTK apps in marble. Still to come: `linux-legio`, Senatus, the oracles
 and Otium.
 See `docs/DESIGN.md` for the roadmap.

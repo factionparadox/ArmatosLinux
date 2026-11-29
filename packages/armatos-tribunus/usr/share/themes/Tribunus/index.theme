@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Tribunus
+Comment=Armatos Linux: marble, porphyry and gold
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Tribunus
+IconTheme=Tribunus

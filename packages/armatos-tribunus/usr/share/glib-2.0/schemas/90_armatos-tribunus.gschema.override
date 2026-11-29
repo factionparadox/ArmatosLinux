@@ -1,0 +1,9 @@
+# Armatos: Tribunus for GTK, its icons, and the faces the shell uses.
+# Overrides Ubuntu's Yaru defaults; anything set in dconf still wins.
+[org.gnome.desktop.interface]
+gtk-theme='Tribunus'
+icon-theme='Tribunus'
+font-name='EB Garamond 12'
+document-font-name='EB Garamond 12'
+monospace-font-name='JetBrains Mono 11'
+color-scheme='prefer-light'

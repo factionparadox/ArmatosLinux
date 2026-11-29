@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-//@ pragma IconTheme Papirus
+//@ pragma IconTheme Tribunus
 import QtQuick
 import Quickshell
 import Quickshell.Io

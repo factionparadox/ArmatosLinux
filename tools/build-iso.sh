@@ -161,7 +161,7 @@ for p in libwlroots-0.20 libscenefx-0.5 mangowm quickshell; do
 done
 in_chroot sh -c 'apt-get install -y --no-install-recommends \
 	/tmp/libwlroots-0.20_*.deb /tmp/libscenefx-0.5_*.deb /tmp/mangowm_*.deb /tmp/quickshell_*.deb \
-	/tmp/armatos-shell_*.deb /tmp/armatos-session_*.deb /tmp/armatos-colonia_*.deb \
+	/tmp/armatos-tribunus_*.deb /tmp/armatos-shell_*.deb /tmp/armatos-session_*.deb /tmp/armatos-colonia_*.deb \
 	pipewire pipewire-pulse wireplumber libspa-0.2-bluetooth upower power-profiles-daemon bluez \
 	fprintd libpam-fprintd polkitd xdg-user-dirs \
 	libgl1-mesa-dri libegl-mesa0 mesa-vulkan-drivers \

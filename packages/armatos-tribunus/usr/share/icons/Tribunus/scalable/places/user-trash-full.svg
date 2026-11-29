@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9E2129"/><stop offset="1" stop-color="#5E0E18"/>
+  </linearGradient>
+  <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6E1219"/><stop offset="1" stop-color="#3E0810"/>
+  </linearGradient>
+  <linearGradient id="gilt" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EAC55E"/><stop offset="1" stop-color="#C9A227"/>
+  </linearGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7A5416"/><stop offset=".45" stop-color="#E2B95A"/><stop offset="1" stop-color="#6E4A12"/>
+  </linearGradient>
+</defs>
+<path d="M22 15 q4 -6 9 -2 q5 -5 10 0 q4 -3 6 3 Z" fill="#F2EBDD" stroke="#A99D8F" stroke-width=".8"/>
+  <path d="M17 16 h30 l-1 4 H18 Z" fill="url(#bronze)" stroke="#8A6518" stroke-width=".8"/>
+  <path d="M19 20 h26 c0 6 4 10 4 18 c0 10 -7 17 -17 17 s-17 -7 -17 -17 c0 -8 4 -12 4 -18 Z" fill="url(#bronze)" stroke="#8A6518" stroke-width="1"/>
+  <path d="M17 34 h30" stroke="#5E0E18" stroke-width="3"/>
+  <path d="M19 34 h26" stroke="#EAC55E" stroke-width=".8" stroke-dasharray="2 1.5"/>
+  <path d="M24 55 h16 l2 4 H22 Z" fill="url(#bronze)" stroke="#8A6518" stroke-width=".8"/>
+</svg>

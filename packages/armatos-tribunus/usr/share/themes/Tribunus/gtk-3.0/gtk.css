@@ -1,0 +1,384 @@
+/* Tribunus: the Marmor look for GTK 3.
+ *
+ * Built on GTK's own Adwaita, so every widget has a sane fallback, then dressed
+ * in Armatos stone: veined marble bars with a gilt bead-reel under them,
+ * porphyry for what's chosen, gold for what has focus, ink for the letters,
+ * Cinzel for titles. The palette matches the shell (Theme.qml).
+ */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+
+@define-color marble #E9E5DF;
+@define-color marble_dark #DDD6CC;
+@define-color marble_edge #A99D8F;
+@define-color vellum #F8F5F0;
+@define-color ink #3A2F29;
+@define-color faint #7A7068;
+@define-color rubrica #7A0000;
+@define-color porphyry #5E0E18;
+@define-color porphyry_lit #8A1A22;
+@define-color gilt #EAC55E;
+@define-color gilt_mid #C9A227;
+@define-color gilt_deep #8A6518;
+@define-color chosen_text #F7EBCB;
+
+/* Adwaita's own names, for widgets and apps that use them. */
+@define-color theme_bg_color @marble;
+@define-color theme_fg_color @ink;
+@define-color theme_base_color @vellum;
+@define-color theme_text_color @ink;
+@define-color theme_selected_bg_color @rubrica;
+@define-color theme_selected_fg_color @chosen_text;
+@define-color insensitive_bg_color @marble_dark;
+@define-color insensitive_fg_color @faint;
+@define-color borders @marble_edge;
+@define-color accent_color @rubrica;
+@define-color accent_bg_color @rubrica;
+
+/* ---- Ground ----------------------------------------------------------- */
+
+window, .background, dialog, messagedialog .dialog-action-box {
+  background-color: @marble;
+  color: @ink;
+}
+
+.view, view, textview text, iconview, treeview.view, list, .list,
+scrolledwindow viewport, flowbox, placessidebar list {
+  background-color: @vellum;
+  color: @ink;
+}
+
+/* What's chosen is cut in porphyry. */
+*:selected, .view:selected, treeview.view:selected, iconview:selected,
+.view:selected:focus, row:selected, flowboxchild:selected,
+calendar:selected, placessidebar row:selected,
+.sidebar row:selected, .sidebar:selected,
+textview text selection, entry selection, label selection,
+.view text selection, iconview.view:selected:focus {
+  background-color: @rubrica;
+  color: @chosen_text;
+}
+row:selected label, row:selected image { color: @chosen_text; }
+
+*:disabled, *:backdrop:disabled { color: @faint; }
+
+/* ---- Bars: marble, with the bead-reel under them ------------------------ */
+
+headerbar, .titlebar:not(headerbar), toolbar.primary-toolbar,
+.thunar toolbar, window.thunar toolbar {
+  background-color: @marble;
+  background-image: -gtk-scaled(url("../assets/beadreel.png"), url("../assets/beadreel@2x.png")),
+                    url("../assets/marmor.jpg");
+  background-repeat: repeat-x, repeat;
+  background-position: left bottom, center;
+  background-size: auto 7px, 600px auto;
+  border-bottom: none;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.8);
+  color: @ink;
+}
+headerbar, .titlebar:not(headerbar) { padding-bottom: 7px; }
+headerbar:backdrop, menubar:backdrop, toolbar:backdrop { background-color: @marble; color: @faint; }
+
+/* A menu bar is marble too; the bead-reel goes under whatever bar comes last. */
+menubar {
+  background-color: @marble;
+  background-image: url("../assets/marmor.jpg");
+  background-size: 600px auto;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.8);
+  border-bottom: none;
+  color: @ink;
+}
+menubar > menuitem { padding: 4px 10px; color: @ink; }
+menubar > menuitem:hover {
+  background-color: @rubrica;
+  color: @chosen_text;
+  box-shadow: none;
+  border-radius: 2px;
+}
+menubar > menuitem label { color: inherit; }
+toolbar { background-color: @marble; padding: 4px; }
+
+headerbar .title, .titlebar .title, window decoration .title {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: @ink;
+}
+headerbar .subtitle { color: @faint; font-style: italic; }
+
+/* Window frame: a thin gilt edge, as on the shell's slabs. */
+decoration {
+  border: 1px solid @gilt_deep;
+  box-shadow: 0 3px 12px 1px rgba(30, 20, 12, 0.45);
+}
+decoration:backdrop { box-shadow: 0 2px 8px rgba(30, 20, 12, 0.3); }
+
+/* ---- Buttons: dressed stone, lit from the top left --------------------- */
+
+button {
+  background-color: #E4DED5;
+  background-image: linear-gradient(to bottom, #F5F2ED, #DCD5CA);
+  border: 1px solid @marble_edge;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.9), 0 1px rgba(60, 45, 35, 0.12);
+  color: @ink;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+button:hover {
+  background-image: linear-gradient(to bottom, #FBF9F5, #E5DFD5);
+  border-color: @gilt_deep;
+}
+button:active, button:checked {
+  background-image: linear-gradient(to bottom, #CFC6B9, #E2DBD0);
+  box-shadow: inset 1px 2px 3px rgba(58, 40, 30, 0.3);
+  border-color: #8F8273;
+}
+button:checked { color: @rubrica; }
+button:disabled { background-image: none; background-color: @marble_dark; color: @faint; box-shadow: none; }
+button:backdrop { background-image: linear-gradient(to bottom, #EFEBE5, #E2DCD3); }
+
+button.flat, toolbar button, headerbar button.flat, .sidebar button.flat,
+button.image-button.flat, toolbutton > button {
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+button.flat:hover, toolbar button:hover, toolbutton > button:hover {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(220, 213, 202, 0.7));
+  border-color: @marble_edge;
+}
+button.flat:active, button.flat:checked, toolbutton > button:checked {
+  background-image: linear-gradient(to bottom, #CFC6B9, #E2DBD0);
+  box-shadow: inset 1px 2px 3px rgba(58, 40, 30, 0.25);
+}
+
+/* The orders that matter: porphyry with gilt letters. */
+button.suggested-action, button.default:not(.flat) {
+  background-image: linear-gradient(to bottom, @porphyry_lit, @porphyry);
+  border-color: #3E0810;
+  color: @gilt;
+  box-shadow: inset 1px 1px rgba(255, 220, 180, 0.25);
+}
+button.suggested-action:hover { background-image: linear-gradient(to bottom, #9C2028, #6A1220); border-color: @gilt_deep; }
+button.suggested-action:active { background-image: linear-gradient(to bottom, @porphyry, @porphyry_lit); }
+button.suggested-action label, button.default label { color: @gilt; }
+
+button.destructive-action {
+  background-image: linear-gradient(to bottom, #A3271F, #7A0000);
+  border-color: #4A0000;
+  color: #FCEFE0;
+}
+button.destructive-action label { color: #FCEFE0; }
+
+/* ---- Entries: smooth vellum set into the stone ------------------------- */
+
+entry, spinbutton:not(.vertical), spinbutton.vertical > entry {
+  background-color: @vellum;
+  background-image: none;
+  border: 1px solid @marble_edge;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 2px rgba(58, 40, 30, 0.18);
+  color: @ink;
+}
+entry:focus, spinbutton:focus {
+  border-color: @gilt_mid;
+  box-shadow: inset 0 0 0 1px @gilt_mid, inset 1px 1px 2px rgba(58, 40, 30, 0.12);
+}
+entry image { color: @faint; }
+entry progress { border-color: @gilt_mid; }
+
+/* Thunar's path bar */
+.path-bar button, .linked > button { border-radius: 0; }
+.linked > button:first-child { border-radius: 3px 0 0 3px; }
+.linked > button:last-child { border-radius: 0 3px 3px 0; }
+
+/* ---- Checks, radios, switches ------------------------------------------ */
+
+check, radio {
+  background-color: @vellum;
+  background-image: none;
+  border: 1px solid @marble_edge;
+  box-shadow: inset 1px 1px 2px rgba(58, 40, 30, 0.15);
+  color: transparent;
+}
+check:hover, radio:hover { border-color: @gilt_deep; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate {
+  background-color: @porphyry;
+  background-image: linear-gradient(to bottom, @porphyry_lit, @porphyry);
+  border-color: #3E0810;
+  color: @gilt;
+}
+
+switch {
+  background-color: @marble_dark;
+  background-image: none;
+  border: 1px solid @marble_edge;
+  box-shadow: inset 1px 1px 3px rgba(58, 40, 30, 0.25);
+  color: @faint;
+}
+switch:checked {
+  background-color: @porphyry;
+  background-image: linear-gradient(to bottom, @porphyry, @porphyry_lit);
+  border-color: #3E0810;
+  color: @gilt;
+}
+switch slider {
+  background-image: linear-gradient(to bottom, #FBF9F5, #DCD5CA);
+  border: 1px solid @marble_edge;
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.9);
+}
+switch:checked slider { border-color: @gilt_deep; }
+
+/* ---- Gauges: gilt ------------------------------------------------------ */
+
+progressbar trough, scale trough, levelbar trough {
+  background-color: @marble_dark;
+  background-image: none;
+  border: 1px solid @marble_edge;
+  box-shadow: inset 1px 1px 2px rgba(58, 40, 30, 0.2);
+}
+progressbar progress, scale highlight, levelbar block.filled {
+  background-color: @gilt_mid;
+  background-image: linear-gradient(to bottom, @gilt, @gilt_mid 60%, @gilt_deep);
+  border: 1px solid @gilt_deep;
+  box-shadow: none;
+}
+scale slider {
+  background-image: linear-gradient(to bottom, #FBF9F5, #DCD5CA);
+  border: 1px solid @gilt_deep;
+}
+
+scrollbar { background-color: transparent; border: none; }
+scrollbar slider {
+  background-color: rgba(122, 104, 88, 0.55);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-clip: padding-box;
+  min-width: 6px;
+  min-height: 6px;
+}
+scrollbar slider:hover { background-color: rgba(138, 101, 24, 0.75); }
+scrollbar slider:active { background-color: @gilt_deep; }
+
+/* ---- Side panes --------------------------------------------------------- */
+
+.sidebar, placessidebar, placessidebar list, .sidebar list, stacksidebar list,
+.thunar .sidebar, .shortcuts-pane, .shortcuts-pane treeview, .tree-pane treeview {
+  background-color: @marble_dark;
+  color: @ink;
+  border-right: 1px solid @marble_edge;
+}
+.sidebar treeview.view, .shortcuts-pane treeview.view { background-color: @marble_dark; }
+.sidebar treeview.view:selected, .shortcuts-pane treeview.view:selected,
+.sidebar treeview.view:selected:focus, .shortcuts-pane treeview.view:selected:focus,
+.tree-pane treeview.view:selected {
+  background-color: @rubrica;
+  color: @chosen_text;
+}
+.sidebar treeview.view header, .shortcuts-pane treeview.view.separator { color: @faint; }
+placessidebar row label, .sidebar label { color: @ink; }
+/* Thunar's section headings, set in capitals like the shell's labels */
+.shortcuts-pane treeview.view:not(:selected) { color: @ink; }
+
+/* ---- Menus and popovers: a marble tablet edged in gilt ----------------- */
+
+menu, .menu, .context-menu, popover.background, popover.menu, .csd menu,
+.csd popover.background, combobox window menu {
+  background-color: @marble;
+  background-image: none;
+  border: 1px solid @gilt_deep;
+  border-radius: 3px;
+  box-shadow: 0 3px 10px rgba(30, 20, 12, 0.35);
+  color: @ink;
+  padding: 4px 0;
+}
+menu menuitem, .menu menuitem, .context-menu menuitem {
+  padding: 5px 14px;
+  color: @ink;
+  text-shadow: none;
+}
+menu menuitem:hover, .menu menuitem:hover, .context-menu menuitem:hover,
+popover modelbutton:hover, popover.menu modelbutton.flat:hover {
+  background-color: @rubrica;
+  color: @chosen_text;
+}
+menu menuitem:hover label, menu menuitem:hover accelerator { color: @chosen_text; }
+menu menuitem accelerator { color: @faint; }
+menu separator, .menu separator { background-color: rgba(138, 101, 24, 0.35); margin: 4px 8px; }
+menu menuitem:disabled label { color: @faint; }
+
+tooltip, tooltip.background {
+  background-color: @porphyry;
+  background-image: url("../assets/porphyry.jpg");
+  border: 1px solid @gilt_deep;
+  border-radius: 3px;
+  color: @gilt;
+}
+tooltip * { color: @gilt; }
+
+/* ---- Tabs, headers, status --------------------------------------------- */
+
+notebook > header {
+  background-color: @marble_dark;
+  border-color: @marble_edge;
+}
+notebook > header tab { color: @faint; }
+notebook > header tab:hover { color: @ink; }
+notebook > header tab:checked { color: @ink; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px @gilt_mid; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px @gilt_mid; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 @gilt_mid; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 @gilt_mid; }
+notebook > header.top > tabs > tab:hover:not(:checked) { box-shadow: inset 0 -3px rgba(138, 101, 24, 0.35); }
+notebook > header.bottom > tabs > tab:hover:not(:checked) { box-shadow: inset 0 3px rgba(138, 101, 24, 0.35); }
+notebook > header.left > tabs > tab:hover:not(:checked) { box-shadow: inset -3px 0 rgba(138, 101, 24, 0.35); }
+notebook > header.right > tabs > tab:hover:not(:checked) { box-shadow: inset 3px 0 rgba(138, 101, 24, 0.35); }
+notebook > header.top tab:checked { background-color: @marble; }
+notebook > stack:not(:only-child) { background-color: @marble; }
+
+treeview.view header button, columnview > header > button {
+  background-image: none;
+  background-color: @marble;
+  border-color: @marble_edge;
+  border-width: 0 1px 1px 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: @faint;
+  font-family: "Cinzel", serif;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+statusbar, .statusbar {
+  background-color: @marble_dark;
+  border-top: 1px solid @marble_edge;
+  color: @faint;
+  font-style: italic;
+}
+
+frame > border, .frame { border-color: @marble_edge; }
+separator { background-color: rgba(169, 157, 143, 0.6); }
+paned > separator { background-color: @marble_edge; }
+
+infobar.info > revealer > box { background-color: #EFE3C2; color: @ink; border-color: @gilt_deep; }
+infobar.warning > revealer > box { background-color: #F2D9A0; color: @ink; }
+infobar.error > revealer > box { background-color: @rubrica; color: @chosen_text; }
+
+link, *:link, button.link > label, button.link:link > label, button:link > label { color: @rubrica; }
+button.link:visited > label, button:visited > label { color: @porphyry; }
+link:hover, *:link:hover { color: @porphyry_lit; }
+link:visited, *:link:visited { color: @porphyry; }
+
+/* Focus is a gilt rule, never a blue one. */
+*:focus { outline-color: rgba(201, 162, 39, 0.7); }
+
+/* Rubber-band selection in icon views */
+.view.rubberband, rubberband, .rubberband {
+  background-color: rgba(122, 0, 0, 0.15);
+  border: 1px solid @rubrica;
+}
+
+/* Thunar's icon labels under a chosen icon */
+.thunar .standard-view iconview:selected,
+.thunar .standard-view .view:selected { background-color: @rubrica; color: @chosen_text; border-radius: 3px; }

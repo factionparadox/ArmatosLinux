@@ -33,6 +33,14 @@ if [ ! -e "$own" ]; then
 	cp /usr/share/armatos/mango/config.conf "$own"
 fi
 
+# libadwaita apps ignore GTK themes but read ~/.config/gtk-4.0/gtk.css: give
+# them Tribunus's colours, unless the Imperator has written their own.
+adw="$HOME/.config/gtk-4.0/gtk.css"
+if [ ! -e "$adw" ] && [ ! -L "$adw" ]; then
+	mkdir -p "${adw%/*}"
+	ln -s /usr/share/themes/Tribunus/gtk-4.0/libadwaita.css "$adw"
+fi
+
 # Scale the laptop panel by its pixel width: 1.4x for the 13 Pro's 2880x1920
 # (as the Imperator likes it), 2x for 4K-class panels, 1.25x for 2256x1504
 # and similar, 1x otherwise. Override with a monitor_rule in your config.

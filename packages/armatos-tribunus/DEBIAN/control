@@ -1,0 +1,12 @@
+Package: armatos-tribunus
+Version: 2779.1
+Section: x11
+Priority: optional
+Architecture: all
+Maintainer: factionparadox <factionparadox@users.noreply.github.com>
+Depends: adwaita-icon-theme, fonts-ebgaramond, libglib2.0-bin
+Description: Tribunus, the Armatos look for GTK
+ The Marmor theme for GTK 3 and GTK 4: veined marble bars with a gilt
+ bead-reel, porphyry for what is chosen, gold for focus, Cinzel titles.
+ Colours for libadwaita apps, and the Tribunus icons: porphyry and gilt
+ folders, with Adwaita for everything else.
