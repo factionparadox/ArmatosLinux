@@ -1,12 +1,15 @@
 // Armatos: fastfetch with the golden eagle and gilt labels.
+// The eagle is a sixel image, drawn by foot itself, so fastfetch needs no
+// image libraries; eagle.txt beside it is a block-letter one for consoles
+// that can't show images (set "source" and width 52, height 17 to use it).
 // Your own goes in ~/.config/fastfetch/config.jsonc and wins over this one.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
     "type": "file-raw",
-    "source": "/usr/share/armatos/fastfetch/eagle.txt",
-    "width": 52,
-    "height": 17,
+    "source": "/usr/share/armatos/fastfetch/eagle.sixel",
+    "width": 50,
+    "height": 15,
     "padding": { "top": 2, "left": 1, "right": 3 }
   },
   "display": {
@@ -14,7 +17,7 @@
       "keys": "38;2;201;162;39",
       "title": "38;2;234;197;94"
     }
-    },
+  },
   // A config without a module list shows none, so here are fastfetch's own.
   "modules": [
     "title", "separator", "os", "host", "kernel", "uptime", "packages", "shell",
