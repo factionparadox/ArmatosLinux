@@ -1,0 +1,21 @@
+#!/bin/sh
+# colonia: keep /boot uncompressed, so GRUB can always read the kernel.
+#
+#   /usr/share/armatos/colonia/boot /path/to/new/root
+#
+# The root is Btrfs mounted with compress=zstd, and /boot lives on it unless
+# the disk is encrypted. GRUB stopped part-way through a compressed kernel
+# ("premature end of file") and the new system wouldn't boot. Mark /boot
+# no-compress, so every kernel and initrd written there later (initramfs,
+# kernel updates, damnatio) is stored plain, then rewrite what's already there.
+# On an ext4 /boot nothing is compressed and chattr's complaints are ignored.
+set -u
+root=${1:?usage: boot NEWROOT}
+[ -d "$root/boot" ] || { echo "colonia boot: no /boot at $root" >&2; exit 1; }
+chattr -R +m "$root/boot" 2>/dev/null
+# -xdev keeps out of the EFI partition mounted at /boot/efi.
+find "$root/boot" -xdev -type f | while IFS= read -r f; do
+	cp -p "$f" "$f.colonia" && mv -f "$f.colonia" "$f"
+done
+sync
+exit 0

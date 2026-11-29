@@ -1,0 +1,22 @@
+#!/bin/sh
+# colonia: make greetd's config one that actually starts the desktop.
+#
+#   /usr/share/armatos/colonia/greeter /path/to/new/root
+#
+# Calamares's displaymanager module writes greetd's config for a "greeter"
+# user, which Ubuntu doesn't have (its greetd runs as _greetd), so greetd
+# failed and the new system came up at a text login. Write the same config
+# the live ISO uses: Imperator's desktop straight away on VT 7, and a plain
+# login prompt if it ever exits.
+set -eu
+root=${1:?usage: greeter NEWROOT}
+user=$(sed -n 's/^user *= *"\(.*\)"/\1/p' "$root/etc/greetd/config.toml" 2>/dev/null | grep -vx greeter | head -n1)
+mkdir -p "$root/etc/greetd"
+{
+	printf '[terminal]\nvt = 7\n'
+	if [ -n "$user" ]; then
+		printf '\n[initial_session]\ncommand = "armatos-session"\nuser = "%s"\n' "$user"
+	fi
+	printf '\n[default_session]\ncommand = "/usr/sbin/agreety --cmd armatos-session"\nuser = "_greetd"\n'
+} > "$root/etc/greetd/config.toml"
+chroot "$root" systemctl enable greetd >/dev/null 2>&1 || true
