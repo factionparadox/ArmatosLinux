@@ -3,7 +3,8 @@
 | File | Used for |
 |---|---|
 | `logo.svg` | The legion's standard: the Armatos logo *(to come)* |
-| Atlas city | Wallpaper, GRUB background |
+| Atlas city | GRUB background, Plymouth |
+| Caesar's triumph | Wallpaper, porta (lock screen) |
 | Legion on the march | Wallpaper |
 | White cliffs landing | `colonia` installer background |
 | Colosseum aerial | Colosseum overview |

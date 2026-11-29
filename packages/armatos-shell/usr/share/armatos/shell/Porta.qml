@@ -124,7 +124,7 @@ Scope {
 
             Image {
                 anchors.fill: parent
-                source: Theme.asset("atlas-porta.jpg")
+                source: Theme.asset("triumph-porta.jpg")
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: false
             }

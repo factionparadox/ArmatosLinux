@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// The city behind everything: the Atlas art on the background layer.
+// Behind everything: Caesar's triumph, the Tenth on the march.
 // Put your own at ~/.local/share/armatos/wallpaper.jpg (or .png) to change it.
 PanelWindow {
     id: wall
@@ -33,7 +33,7 @@ PanelWindow {
         asynchronous: true
         sourceSize.width: wall.width * (wall.screen ? wall.screen.devicePixelRatio : 1)
         property int attempt: 0
-        readonly property var candidates: ["file://" + wall.own + ".jpg", "file://" + wall.own + ".png", Theme.asset("atlas.jpg")]
+        readonly property var candidates: ["file://" + wall.own + ".jpg", "file://" + wall.own + ".png", Theme.asset("triumph.jpg")]
         source: candidates[attempt]
         onStatusChanged: if (status === Image.Error && attempt < candidates.length - 1) attempt++
     }

@@ -77,12 +77,13 @@ def branding():
 
 
 def wallpapers():
-    """The desktop art, plus a blurred, darkened copy for the porta (lock screen)."""
-    art = Image.open(os.path.join(ROOT, "art/wallpapers/atlas.png")).convert("RGB")
-    art.save(os.path.join(OUT, "atlas.jpg"), quality=92)
+    """The desktop art, Caesar's triumph with the Tenth on the march, plus a
+    blurred, darkened copy for the porta (lock screen)."""
+    art = Image.open(os.path.join(ROOT, "art/installer/triumph.png")).convert("RGB")
+    art.save(os.path.join(OUT, "triumph.jpg"), quality=92)
     small = art.resize((art.width // 2, art.height // 2), Image.LANCZOS)
     blurred = small.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.42))
-    blurred.resize(art.size, Image.LANCZOS).save(os.path.join(OUT, "atlas-porta.jpg"), quality=88)
+    blurred.resize(art.size, Image.LANCZOS).save(os.path.join(OUT, "triumph-porta.jpg"), quality=88)
 
 
 def main():
