@@ -3,7 +3,7 @@ Version: 2779.1
 Section: x11
 Priority: optional
 Architecture: all
-Depends: armatos-shell (= 2779.1), armatos-tribunus, fastfetch, mangowm (>= 0.18.6), greetd, swayidle, grim, slurp, wl-clipboard, libnotify-bin, xdg-user-dirs, dbus-user-session, wireplumber, pipewire-pulse, brightnessctl, playerctl, foot, fonts-jetbrains-mono, xdg-desktop-portal-wlr, xdg-desktop-portal-gtk, xwayland
+Depends: armatos-shell (= 2779.1), armatos-tribunus, fastfetch, fish, mangowm (>= 0.18.6), greetd, swayidle, grim, slurp, wl-clipboard, libnotify-bin, xdg-user-dirs, dbus-user-session, wireplumber, pipewire-pulse, brightnessctl, playerctl, foot, fonts-jetbrains-mono, xdg-desktop-portal-wlr, xdg-desktop-portal-gtk, xwayland
 Recommends: thunar, vlc
 Maintainer: factionparadox <factionparadox@users.noreply.github.com>
 Description: Armatos desktop session: MangoWC with the Marmor shell
