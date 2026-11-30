@@ -65,8 +65,8 @@ Singleton {
     }
 
     // ---- LUX: brightness -----------------------------------------------------
-    // brightnessctl reads the backlight; writes go through logind, so no
-    // special group is needed. Polled lightly, and at once after a change.
+    // brightnessctl reads and sets the backlight; armatos-session's udev rule
+    // lets the video group write it. Polled lightly, and at once after a change.
     property bool hasBacklight: false
     property real lux: 0
 
